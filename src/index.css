@@ -1,0 +1,171 @@
+@import "tailwindcss";
+
+:root,
+[data-theme="holly"] {
+  --bg-canvas: #FBF7F0;
+  --bg-surface: #F3E9DC;
+  --bg-elevated: #FFFDF9;
+  --bg-hover-row: #EFE2D1;
+  --border-hairline: #DBC8B2;
+  --border-strong: #B59268;
+  --text-ink: #172B20;
+  --text-muted: #4A5D52;
+  --accent-primary: #9B1C2E;
+  --accent-primary-hover: #7D1524;
+  --accent-on-primary: #FFFDF9;
+  --accent-secondary: #1D563B;
+  --accent-gold: #B0802A;
+  --highlight-bg: #F6DF9E;
+  --danger-bg: #FDF2F2;
+  --danger-border: #D99B9B;
+  --danger-text: #7F1D1D;
+  --notice-bg: #EAF3EC;
+  --notice-border: #8CB397;
+  --snow-color: #C4A98B;
+}
+
+[data-theme="candlelight"] {
+  --bg-canvas: #0E1C15;
+  --bg-surface: #15281F;
+  --bg-elevated: #1B3227;
+  --bg-hover-row: #1F392C;
+  --border-hairline: #2C4A3B;
+  --border-strong: #4A715D;
+  --text-ink: #FAF2E1;
+  --text-muted: #C7BCA6;
+  --accent-primary: #B8283C;
+  --accent-primary-hover: #991E30;
+  --accent-on-primary: #FFFDF9;
+  --accent-secondary: #E4B960;
+  --accent-gold: #E4B960;
+  --highlight-bg: #6B5018;
+  --danger-bg: #3A161C;
+  --danger-border: #8F3845;
+  --danger-text: #FDE8EA;
+  --notice-bg: #1A3628;
+  --notice-border: #4D8066;
+  --snow-color: #F4E6C3;
+}
+
+[data-theme="frost"] {
+  --bg-canvas: #F3F8FB;
+  --bg-surface: #E5EFF6;
+  --bg-elevated: #FFFFFF;
+  --bg-hover-row: #DCEAF3;
+  --border-hairline: #C2D5E3;
+  --border-strong: #87A6BC;
+  --text-ink: #132836;
+  --text-muted: #466073;
+  --accent-primary: #A32035;
+  --accent-primary-hover: #83182A;
+  --accent-on-primary: #FFFFFF;
+  --accent-secondary: #1B544A;
+  --accent-gold: #2A6A89;
+  --highlight-bg: #CDE3F4;
+  --danger-bg: #FDF2F2;
+  --danger-border: #D99B9B;
+  --danger-text: #7F1D1D;
+  --notice-bg: #E6F2F0;
+  --notice-border: #7DB0A7;
+  --snow-color: #7FA7C4;
+}
+
+@theme {
+  --color-canvas: var(--bg-canvas);
+  --color-surface: var(--bg-surface);
+  --color-elevated: var(--bg-elevated);
+  --color-hover-row: var(--bg-hover-row);
+  --color-hairline: var(--border-hairline);
+  --color-strong-border: var(--border-strong);
+  --color-ink: var(--text-ink);
+  --color-muted: var(--text-muted);
+  --color-festive: var(--accent-primary);
+  --color-festive-hover: var(--accent-primary-hover);
+  --color-on-festive: var(--accent-on-primary);
+  --color-pine: var(--accent-secondary);
+  --color-gold: var(--accent-gold);
+  --color-highlight: var(--highlight-bg);
+  --color-danger-bg: var(--danger-bg);
+  --color-danger-border: var(--danger-border);
+  --color-danger-text: var(--danger-text);
+  --color-notice-bg: var(--notice-bg);
+  --color-notice-border: var(--notice-border);
+
+  --font-serif: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--bg-canvas);
+    color: var(--text-ink);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--bg-canvas);
+    color: var(--text-ink);
+    min-height: 100dvh;
+    transition: background-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+      color 180ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-serif);
+    text-wrap: balance;
+  }
+
+  button, a, input, textarea, select {
+    outline-color: var(--accent-primary);
+  }
+}
+
+@keyframes christmas-snowfall {
+  0% {
+    transform: translate3d(0, -10vh, 0);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.65;
+  }
+  88% {
+    opacity: 0.55;
+  }
+  100% {
+    transform: translate3d(24px, 108vh, 0);
+    opacity: 0;
+  }
+}
+
+.snowflake-drift {
+  animation-name: christmas-snowfall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform, opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .snowflake-drift {
+    animation: none !important;
+    display: none !important;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background-color: #ffffff !important;
+    color: #000000 !important;
+  }
+}

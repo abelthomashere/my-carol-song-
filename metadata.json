@@ -1,0 +1,6 @@
+{
+  "name": "My Carol songs",
+  "description": "A personal carol songbook to upload, save, index, search, and sing text lyrics.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
